@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="theme-color" content="#1a472a">
+<meta name="theme-color" content="#5c3d1e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Rehmani Associates</title>
 <link rel="manifest" href="manifest.json">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --green-dark: #5c3d1e;
@@ -27,20 +27,20 @@
     --gray-600: #6b5540;
     --gray-700: #4a3828;
     --gray-800: #2d2015;
-    --red: #dc2626;
-    --red-light: #fee2e2;
-    --orange: #c97820;
-    --shadow-sm: 0 1px 3px rgba(92,61,30,0.10);
-    --shadow-md: 0 4px 16px rgba(92,61,30,0.13);
-    --shadow-lg: 0 8px 32px rgba(92,61,30,0.18);
-    --radius: 14px;
+    --red: #ef4444;
+    --red-light: #fef2f2;
+    --orange: #f59e0b;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    --radius: 12px;
     --radius-sm: 8px;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
   body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     background: #fdf8f2;
     color: var(--gray-800);
     min-height: 100vh;
@@ -49,61 +49,61 @@
 
   /* ===== HEADER ===== */
   .app-header {
-    background: linear-gradient(135deg, #2d2015 0%, #5c3d1e 60%, #8b6330 100%);
-    padding: 16px 20px 14px;
+    background: linear-gradient(135deg, #5c3d1e 0%, #7a5230 100%);
+    padding: 14px 20px;
     display: flex;
     align-items: center;
     gap: 14px;
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 12px rgba(45,32,21,0.4);
+    box-shadow: 0 2px 8px rgba(92,61,30,0.3);
   }
   .header-logo {
-    width: 44px; height: 44px;
-    background: rgba(201,168,76,0.25);
-    border-radius: 12px;
+    width: 40px; height: 40px;
+    background: rgba(201,168,76,0.15);
+    border-radius: 10px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 23px;
-    border: 1px solid rgba(255,255,255,0.2);
+    font-size: 21px;
+    border: 1px solid rgba(255,255,255,0.1);
     flex-shrink: 0;
   }
   .header-text { flex: 1; }
   .header-title {
-    font-size: 17px; font-weight: 800;
-    color: white; letter-spacing: -0.3px;
+    font-size: 16px; font-weight: 700;
+    color: white; letter-spacing: -0.2px;
   }
   .header-sub {
-    font-size: 12px; color: rgba(255,255,255,0.7);
-    margin-top: 1px;
+    font-size: 11.5px; color: rgba(255,255,255,0.55);
+    margin-top: 1px; font-weight: 400;
   }
   .header-actions { display: flex; gap: 8px; }
   .header-btn {
-    width: 36px; height: 36px;
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.18);
-    border-radius: 10px;
+    width: 34px; height: 34px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 17px; color: white;
+    cursor: pointer; font-size: 16px; color: rgba(255,255,255,0.8);
     transition: background 0.2s;
   }
-  .header-btn:active { background: rgba(255,255,255,0.22); }
+  .header-btn:active { background: rgba(255,255,255,0.18); }
 
   /* ===== SYNC BANNER ===== */
   .sync-banner {
     background: var(--gold-light);
-    border-bottom: 1px solid var(--gold);
-    padding: 8px 20px;
+    border-bottom: 1px solid #e8d9c4;
+    padding: 7px 20px;
     display: flex; align-items: center; gap: 8px;
-    font-size: 13px; color: #7c5c1e;
+    font-size: 12.5px; color: #4b5563;
     font-weight: 500;
   }
-  .sync-banner.online { background: #fdf0d8; border-color: var(--gold); color: #5c3d1e; }
+  .sync-banner.online { background: #f0fdf4; border-color: #86efac; color: #166534; }
   .sync-dot {
-    width: 8px; height: 8px; border-radius: 50%;
+    width: 7px; height: 7px; border-radius: 50%;
     background: var(--gold); flex-shrink: 0;
   }
-  .sync-banner.online .sync-dot { background: var(--gold); animation: pulse 2s infinite; }
+  .sync-banner.online .sync-dot { background: #c9a84c; animation: pulse 2s infinite; }
   @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
 
   /* ===== TABS ===== */
@@ -163,7 +163,7 @@
     display: flex; align-items: center; justify-content: center; gap: 6px;
     transition: all 0.2s;
   }
-  .purpose-btn.sell.active { background: #fdf0d8; border-color: var(--gold); color: #5c3d1e; }
+  .purpose-btn.sell.active { background: #f5e6d0; border-color: #c9a84c; color: #5c3d1e; }
   .purpose-btn.rent.active { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
 
   /* ===== CATEGORY TABS ===== */
@@ -176,7 +176,7 @@
     color: var(--gray-500); cursor: pointer;
     text-align: center; transition: all 0.2s;
   }
-  .cat-tab.active { background: #fdf0d8; border-color: var(--gold); color: #5c3d1e; }
+  .cat-tab.active { background: #f5e6d0; border-color: #c9a84c; color: #5c3d1e; }
 
   /* ===== TYPE CHIPS ===== */
   .type-chips { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -190,7 +190,7 @@
   }
   .type-chip.active {
     background: #5c3d1e; border-color: #c9a84c;
-    color: #fdf0d8; font-weight: 600;
+    color: #fff; font-weight: 600;
   }
 
   /* ===== FORM FIELDS ===== */
@@ -199,14 +199,14 @@
     font-size: 12.5px; font-weight: 600;
     color: var(--gray-500); margin-bottom: 5px;
     display: flex; align-items: center; gap: 5px;
-    text-transform: uppercase; letter-spacing: 0.4px;
+    letter-spacing: 0.1px;
   }
   .field-label .req { color: var(--red); }
   .field-input, .field-select, .field-textarea {
     width: 100%; padding: 10px 12px;
     border: 1.5px solid var(--gray-200);
     border-radius: var(--radius-sm);
-    font-size: 15px; font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px; font-family: 'Inter', sans-serif;
     color: var(--gray-800); background: white;
     transition: border-color 0.2s, box-shadow 0.2s;
     outline: none; -webkit-appearance: none;
@@ -300,11 +300,11 @@
   .action-btns { display: flex; gap: 10px; margin-top: 4px; }
   .btn-save {
     flex: 1; padding: 14px;
-    background: linear-gradient(135deg, #2d2015, #7a5230);
+    background: linear-gradient(135deg, #5c3d1e, #7a5230);
     color: white; border: none; border-radius: var(--radius);
     font-size: 15px; font-weight: 700; cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 8px;
-    box-shadow: 0 4px 14px rgba(92,61,30,0.35);
+    box-shadow: 0 4px 14px rgba(92,61,30,0.25);
     transition: transform 0.15s, box-shadow 0.15s;
   }
   .btn-save:active { transform: scale(0.97); box-shadow: none; }
@@ -324,7 +324,7 @@
     display: flex; align-items: center; justify-content: space-between;
     margin-bottom: 12px;
   }
-  .records-title { font-size: 16px; font-weight: 800; color: var(--gray-700); }
+  .records-title { font-size: 16px; font-weight: 700; color: var(--gray-700); }
   .records-count {
     background: #f5e6d0;
     color: #5c3d1e;
@@ -338,7 +338,7 @@
     width: 100%; padding: 10px 12px 10px 36px;
     border: 1.5px solid var(--gray-200);
     border-radius: var(--radius-sm);
-    font-size: 14px; font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px; font-family: 'Inter', sans-serif;
     background: white; outline: none;
   }
   .search-box input:focus { border-color: var(--gold); }
@@ -390,7 +390,7 @@
   }
   .record-detail strong { color: var(--gray-700); }
   .record-price {
-    font-size: 15px; font-weight: 800;
+    font-size: 15px; font-weight: 700;
     color: #5c3d1e; margin-top: 6px;
   }
   .record-actions { display: flex; gap: 7px; margin-top: 10px; }
@@ -435,7 +435,7 @@
     box-shadow: var(--shadow-lg);
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
-  .toast.success { background: #5c3d1e; }
+  .toast.success { background: #2d2015; }
   .toast.error { background: var(--red); }
 
   /* ===== SETTINGS ===== */
@@ -451,7 +451,7 @@
   .settings-value { font-size: 13px; color: var(--gray-500); }
   .gs-setup-btn {
     width: 100%; padding: 13px;
-    background: linear-gradient(135deg, #5c3d1e, #c9a84c);
+    background: #5c3d1e;
     color: white; border: none; border-radius: var(--radius);
     font-size: 15px; font-weight: 700; cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -461,7 +461,7 @@
   .gs-input-row .field-group { flex: 1; margin-bottom: 0; }
   .gs-save-btn {
     padding: 10px 16px;
-    background: #5c3d1e; color: #fdf0d8;
+    background: #5c3d1e; color: #fff;
     border: none; border-radius: var(--radius-sm);
     font-size: 14px; font-weight: 700; cursor: pointer;
     white-space: nowrap;
@@ -478,7 +478,7 @@
   }
   .search-mode-btn.active {
     background: #5c3d1e; border-color: #c9a84c;
-    color: #fdf0d8;
+    color: #fff;
   }
 
   /* ===== SHEET RESULT CARD ===== */
@@ -497,19 +497,19 @@
   }
   .sheet-result-card .rec-tracing { font-family:monospace;font-size:12px;color:var(--gray-400);margin-top:2px; }
   .sheet-result-card .rec-info { font-size:13px;color:var(--gray-500);margin-top:6px;line-height:1.7; }
-  .sheet-result-card .rec-price { font-size:15px;font-weight:800;color:#5c3d1e;margin-top:4px; }
+  .sheet-result-card .rec-price { font-size:15px;font-weight: 700;color:#5c3d1e;margin-top:4px; }
 
   /* ===== TRACING TAB ===== */
   .trace-header {
-    background:linear-gradient(135deg,#2d2015 0%,#5c3d1e 100%);color:#fdf0d8;border-radius:var(--radius);
+    background:#5c3d1e;color:#fff;border-radius:var(--radius);
     padding:16px;margin-bottom:14px;
   }
-  .trace-header .trace-title { font-size:17px;font-weight:800;margin-bottom:2px;color:#fff; }
-  .trace-header .trace-sub { font-size:13px;color:#e8d5a8; }
+  .trace-header .trace-title { font-size:17px;font-weight: 700;margin-bottom:2px;color:#fff; }
+  .trace-header .trace-sub { font-size:13px;color:rgba(255,255,255,0.5); }
   .trace-timeline { position:relative;padding-left:28px; }
   .trace-timeline::before {
     content:'';position:absolute;left:10px;top:0;bottom:0;width:3px;
-    background:linear-gradient(to bottom,#c9a84c,#e8d5a8);border-radius:2px;
+    background:linear-gradient(to bottom,#c9a84c,#e8d9c4);border-radius:2px;
   }
   .trace-event {
     position:relative;background:#fff;border:1px solid var(--gray-200);
@@ -533,7 +533,7 @@
     font-size:13px;color:var(--gray-600);line-height:1.8;
   }
   .trace-event .ev-row strong { color:var(--gray-800); }
-  .trace-event .ev-price { font-size:15px;font-weight:800;color:#5c3d1e;margin-top:4px; }
+  .trace-event .ev-price { font-size:15px;font-weight: 700;color:#5c3d1e;margin-top:4px; }
   .trace-count {
     text-align:center;font-size:13px;font-weight:600;color:var(--gray-400);
     padding:8px 0 4px;
@@ -561,19 +561,19 @@
 
   /* ===== NEWSPAPER SCAN ===== */
   .scan-card {
-    background: linear-gradient(135deg, #2d2015 0%, #5c3d1e 100%);
+    background: #5c3d1e;
     border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
-    color: #fdf0d8; box-shadow: var(--shadow-md);
+    color: #fff; box-shadow: var(--shadow-md);
   }
-  .scan-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
-  .scan-sub { font-size: 12.5px; color: #e8d9c4; margin-bottom: 12px; line-height: 1.5; }
+  .scan-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .scan-sub { font-size: 12.5px; color: rgba(255,255,255,0.5); margin-bottom: 12px; line-height: 1.5; }
   .scan-btns { display: flex; gap: 8px; }
   .scan-btn {
     flex: 1; padding: 12px 8px; border-radius: var(--radius-sm); border: 1.5px solid var(--gold);
-    background: var(--gold); color: #2d2015; font-size: 14px; font-weight: 800; cursor: pointer;
+    background: var(--gold); color: #2d2015; font-size: 14px; font-weight: 700; cursor: pointer;
     font-family: inherit;
   }
-  .scan-btn.ghost { background: transparent; color: #fdf0d8; }
+  .scan-btn.ghost { background: transparent; color: #fff; }
   .modal-wrap {
     position: fixed; inset: 0; background: rgba(45,32,21,0.6); z-index: 300;
     display: flex; align-items: flex-end; justify-content: center;
@@ -583,18 +583,18 @@
     border-radius: 18px 18px 0 0; display: flex; flex-direction: column; overflow: hidden;
   }
   .modal-head {
-    padding: 14px 16px; background: #5c3d1e; color: #fdf0d8;
+    padding: 14px 16px; background: #5c3d1e; color: #fff;
     display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
   }
-  .modal-head-title { font-weight: 800; font-size: 16px; }
-  .modal-close { background: none; border: none; color: #fdf0d8; font-size: 23px; cursor: pointer; }
+  .modal-head-title { font-weight: 700; font-size: 16px; }
+  .modal-close { background: none; border: none; color: #fff; font-size: 23px; cursor: pointer; }
   .modal-body { padding: 14px; overflow-y: auto; flex: 1; }
   .modal-foot { padding: 12px 14px; border-top: 1px solid var(--gray-200); background: white; flex-shrink: 0; }
   .scan-preview { width: 100%; max-height: 220px; object-fit: contain; border-radius: 10px; background: #fff; border: 1px solid var(--gray-200); margin-bottom: 12px; }
   .notice-card { background: white; border: 1.5px solid var(--gray-200); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
   .notice-card.off { opacity: 0.45; }
   .notice-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
-  .notice-head label { font-weight: 800; font-size: 14.5px; color: #5c3d1e; display: flex; align-items: center; gap: 8px; }
+  .notice-head label { font-weight: 700; font-size: 14.5px; color: #5c3d1e; display: flex; align-items: center; gap: 8px; }
   .notice-head input[type=checkbox] { width: 18px; height: 18px; accent-color: #5c3d1e; }
   .notice-card .field-group { margin-bottom: 9px; }
   .notice-card .field-input { padding: 9px 10px; font-size: 14.5px; }
@@ -609,27 +609,27 @@
   /* ===== LOCK SCREEN ===== */
   #lockScreen {
     position: fixed; inset: 0; z-index: 900;
-    background: linear-gradient(160deg, #2d2015 0%, #5c3d1e 60%, #7a5228 100%);
+    background: linear-gradient(160deg, #2d1a0a 0%, #5c3d1e 60%, #7a5230 100%);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 28px; text-align: center; color: #fdf0d8;
+    padding: 28px; text-align: center; color: #fff;
   }
   #lockScreen .lock-logo { font-size: 45px; margin-bottom: 14px; }
-  #lockScreen h1 { font-size: 22px; font-weight: 800; letter-spacing: .5px; margin-bottom: 4px; }
-  #lockScreen .lock-sub { font-size: 13.5px; color: #e8d9c4; margin-bottom: 26px; }
+  #lockScreen h1 { font-size: 22px; font-weight: 700; letter-spacing: .5px; margin-bottom: 4px; }
+  #lockScreen .lock-sub { font-size: 13.5px; color: rgba(255,255,255,0.5); margin-bottom: 26px; }
   #lockScreen input {
     width: 100%; max-width: 300px; padding: 14px 16px; border-radius: 12px;
     border: 1.5px solid rgba(253,240,216,.35); background: rgba(0,0,0,.25);
-    color: #fdf0d8; font-size: 17px; text-align: center; letter-spacing: 3px;
+    color: #fff; font-size: 17px; text-align: center; letter-spacing: 3px;
     font-family: inherit; outline: none;
   }
   #lockScreen input:focus { border-color: var(--gold); }
   #lockScreen button {
     width: 100%; max-width: 300px; margin-top: 12px; padding: 14px;
     border: none; border-radius: 12px; background: var(--gold); color: #2d2015;
-    font-size: 16px; font-weight: 800; cursor: pointer; font-family: inherit;
+    font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit;
   }
   #lockMsg { font-size: 13.5px; color: #fca5a5; height: 18px; margin-top: 10px; }
-  #lockScreen .lock-foot { position: absolute; bottom: 24px; font-size: 12px; color: #c9b8a3; }
+  #lockScreen .lock-foot { position: absolute; bottom: 24px; font-size: 12px; color: rgba(255,255,255,0.4); }
 
   /* ===== SETTINGS ===== */
   .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -637,7 +637,7 @@
     background: #fdf8f2; border: 1px solid var(--gray-200); border-radius: 12px;
     padding: 13px 14px;
   }
-  .stat-tile .n { font-size: 25px; font-weight: 800; color: #5c3d1e; line-height: 1.1; }
+  .stat-tile .n { font-size: 25px; font-weight: 700; color: #5c3d1e; line-height: 1.1; }
   .stat-tile .l { font-size: 12.5px; color: var(--gray-500); margin-top: 3px; font-weight: 600; }
   .stat-tile.warn { background: #fffbeb; border-color: #fcd34d; }
   .stat-tile.warn .n { color: #b45309; }
@@ -649,22 +649,22 @@
   .btn-danger {
     width: 100%; padding: 12px; background: white; color: #991b1b;
     border: 1.5px solid #fca5a5; border-radius: var(--radius-sm);
-    font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit;
+    font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit;
   }
   .lang-row { display: flex; gap: 8px; margin-top: 11px; }
   .lang-btn {
     flex: 1; padding: 12px; border-radius: var(--radius-sm); cursor: pointer;
     border: 1.5px solid var(--gray-200); background: white; color: var(--gray-500);
-    font-size: 14px; font-weight: 800; font-family: inherit;
+    font-size: 14px; font-weight: 700; font-family: inherit;
   }
-  .lang-btn.active { background: #5c3d1e; color: #fdf0d8; border-color: #5c3d1e; }
+  .lang-btn.active { background: #5c3d1e; color: #fff; border-color: #5c3d1e; }
   .dup-wrap { position: fixed; inset: 0; background: rgba(45,32,21,.6); z-index: 400; display: flex; align-items: center; justify-content: center; padding: 22px; }
   .dup-box { background: white; border-radius: 16px; max-width: 420px; width: 100%; overflow: hidden; box-shadow: var(--shadow-md); }
-  .dup-head { background: #fef3c7; border-bottom: 1px solid #fcd34d; padding: 14px 16px; font-size: 16px; font-weight: 800; color: #92400e; }
+  .dup-head { background: #fef3c7; border-bottom: 1px solid #fcd34d; padding: 14px 16px; font-size: 16px; font-weight: 700; color: #92400e; }
   .dup-body { padding: 14px 16px; font-size: 14px; color: var(--gray-700); line-height: 1.65; max-height: 50vh; overflow-y: auto; }
   .dup-item { background: #fdf8f2; border: 1px solid var(--gray-200); border-radius: 9px; padding: 8px 11px; margin: 7px 0; font-family: monospace; font-size: 13.5px; color: #5c3d1e; }
   .dup-foot { padding: 12px 16px; border-top: 1px solid var(--gray-200); display: flex; gap: 8px; }
-  .dup-foot button { flex: 1; padding: 12px; border-radius: var(--radius-sm); border: none; font-size: 14.5px; font-weight: 800; cursor: pointer; font-family: inherit; background: #5c3d1e; color: #fdf0d8; }
+  .dup-foot button { flex: 1; padding: 12px; border-radius: var(--radius-sm); border: none; font-size: 14.5px; font-weight: 700; cursor: pointer; font-family: inherit; background: #5c3d1e; color: #fff; }
   .dup-foot button.ghost { background: white; color: var(--gray-500); border: 1.5px solid var(--gray-200); }
   .owner-line { font-size: 13px; color: var(--gray-700); margin-top: 3px; }
 </style>
@@ -805,7 +805,7 @@
         <div class="field-label" style="margin-bottom:8px">🔍 <span data-i18n="sheetSearchT">Search the Google Sheet</span></div>
         <div style="display:flex;gap:8px">
           <input type="text" class="field-input" id="sheetSearchInput" data-i18n-ph="phSheetSearch" placeholder="Plot no, area, tracing..." style="flex:1" onkeydown="if(event.key==='Enter')searchInSheet()">
-          <button onclick="searchInSheet()" style="padding:10px 16px;background:#5c3d1e;color:#fdf0d8;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap">
+          <button onclick="searchInSheet()" style="padding:10px 16px;background:#5c3d1e;color:#fff;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap">
             <span data-i18n="btnSearch">Search</span>
           </button>
         </div>
@@ -827,7 +827,7 @@
     <div style="font-size:13px;color:var(--gray-500);margin-bottom:12px">Plot number ya tracing code enter karein — us property ka poora history mil jaye ga</div>
     <div style="display:flex;gap:8px">
       <input type="text" class="field-input" id="tracingSearchInput" placeholder="e.g. A-58 or A-58-T-IV-240" style="flex:1" onkeydown="if(event.key==='Enter')searchTracing()">
-      <button onclick="searchTracing()" style="padding:10px 16px;background:#5c3d1e;color:#fdf0d8;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap">
+      <button onclick="searchTracing()" style="padding:10px 16px;background:#5c3d1e;color:#fff;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap">
         🔍 Trace
       </button>
     </div>
@@ -848,7 +848,7 @@
       <div id="sheetStatusBox" style="border-radius:8px;padding:11px;font-size:13.5px;line-height:1.6"></div>
       <div id="usageBox" style="margin-top:12px"></div>
       <a href="https://docs.google.com/spreadsheets/d/1PqM3Zd4uqMbkYRCF8yj_hS_1Eyx3cPIpkQDcSAsdfwg" target="_blank"
-         style="display:block;text-align:center;margin-top:10px;padding:11px;background:#5c3d1e;color:#fdf0d8;border-radius:var(--radius-sm);font-size:14px;font-weight:700;text-decoration:none">
+         style="display:block;text-align:center;margin-top:10px;padding:11px;background:#5c3d1e;color:#fff;border-radius:var(--radius-sm);font-size:14px;font-weight:700;text-decoration:none">
         📄 <span data-i18n="openSheet">Open Google Sheet</span>
       </a>
     </div>
@@ -958,7 +958,7 @@
         <span data-i18n="voiceEg">Example: "Plot A-57 sector T sub sector four, 240 gaz, Gulshan-e-Maymar, agent Asad Enterprises 0334-2053146, demand one crore twenty lakh"</span>
       </div>
       <div style="display:flex;gap:8px;margin-bottom:10px">
-        <button id="micBtn" onclick="toggleMic()" style="flex:1;padding:14px;border-radius:var(--radius-sm);border:none;background:#5c3d1e;color:#fdf0d8;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit">🎤 <span id="micBtnLabel" data-i18n="micStart">Start Speaking</span></button>
+        <button id="micBtn" onclick="toggleMic()" style="flex:1;padding:14px;border-radius:var(--radius-sm);border:none;background:#5c3d1e;color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit">🎤 <span id="micBtnLabel" data-i18n="micStart">Start Speaking</span></button>
         <select id="micLang" class="field-input" style="width:auto;padding:0 10px">
           <option value="ur-PK">اردو</option>
           <option value="en-US">English</option>
@@ -1152,7 +1152,7 @@ const T = {
   nNotes:       ['Notes (record only — not shared on WhatsApp)', 'Notes (sirf record ke liye — WhatsApp par nahi jayega)'],
   phNotesScan:  ['Anything worth remembering about this property...', 'Is property ke baare mein yaad rakhne wali baat...'],
   checking:     ['Checking the sheet...', 'Sheet mein check ho raha hai...'],
-  alreadyIn:    ['Already in the sheet', 'Sheet mein pehle se maujood'],
+  alreadyIn:    ['Already in the sheet (same date)', 'Isi date ke saath sheet mein maujood'],
   times:        ['time(s)', 'dafa'],
   firstTime:    ['First time in the sheet', 'Sheet mein pehli dafa'],
   photosFailed: ['photo(s) could not be scanned', 'photo scan nahi hui'],
@@ -1196,12 +1196,12 @@ const T = {
                  'Is phone ka saara local data mit jayega. Google Sheet mehfooz rahegi.'],
   // duplicate popup
   dupTitle:     ['Already in Records', 'Record Mein Pehle Se Hai'],
-  dupIntro:     ['These properties are already in the sheet:', 'Ye properties sheet mein pehle se maujood hain:'],
+  dupIntro:     ['These properties are already in the sheet with the same date:', 'Ye properties isi date ke saath sheet mein pehle se maujood hain:'],
   dupOutro:     ['You can still save them, or untick the ones you do not want.',
                  'Phir bhi save kar sakte hain, ya jo nahi chahiye un ka tick hata dein.'],
   dupOk:        ['Got it', 'Theek Hai'],
   dupOneTitle:  ['Duplicate Entry', 'Duplicate Entry'],
-  dupOneMsg:    ['This tracing code already exists in your records:', 'Ye tracing code pehle se records mein hai:'],
+  dupOneMsg:    ['This property is already saved with the same date:', 'Ye property isi date ke saath pehle se save hai:'],
   dupSaveAnyway:['Save Anyway', 'Phir Bhi Save Karein'],
   cancel:       ['Cancel', 'Cancel'],
   scanning:     ['Reading the photo...', 'Photo parh raha hoon...'],
@@ -1220,13 +1220,60 @@ const MONTHS = ['January','February','March','April','May','June','July','August
 
 // Kisi bhi date ko "29 August 2026" bana deta hai (time stamp ke baghair)
 function fmtDate(v) {
+  const iso = toISODate(v);
+  if (!iso) return v ? String(v) : '';
+  const [y, mo, d] = iso.split('-').map(Number);
+  return d + ' ' + MONTHS[mo - 1] + ' ' + y;
+}
+
+const _pad = n => String(n).padStart(2, '0');
+const _localISO = d => d.getFullYear() + '-' + _pad(d.getMonth() + 1) + '-' + _pad(d.getDate());
+
+// Normalize any date value to YYYY-MM-DD for <input type="date">
+function toISODate(v) {
   if (!v) return '';
-  let d;
   const str = String(v).trim();
-  const m = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (m) d = new Date(+m[1], +m[2] - 1, +m[3]);
-  else { d = new Date(str); if (isNaN(d)) return str; }
-  return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+  // Full timestamp (e.g. 2026-10-30T19:00:00.000Z) → phone ke local din mein badlo, warna ek din peeche aata hai
+  if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
+    const dt = new Date(str);
+    if (!isNaN(dt)) return _localISO(dt);
+  }
+  // Already ISO
+  const m = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return m[1] + '-' + _pad(m[2]) + '-' + _pad(m[3]);
+  // Try DD/MM/YYYY or DD-MM-YYYY
+  const m2 = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  if (m2) {
+    const dd = m2[1].padStart(2,'0'), mm = m2[2].padStart(2,'0');
+    return m2[3] + '-' + mm + '-' + dd;
+  }
+  // Try Google Sheets serial number (days since 1899-12-30)
+  if (/^\d{5}$/.test(str)) {
+    const d = new Date((Number(str) - 25569) * 86400000);
+    if (!isNaN(d)) return d.toISOString().slice(0,10);
+  }
+  // Fallback: parse with Date constructor
+  const d = new Date(str);
+  if (!isNaN(d)) return _localISO(d);
+  return '';
+}
+
+// ============ DUPLICATE RULE ============
+// Duplicate sirf tab: tracing code bhi same AUR date bhi same.
+// Same property, alag date = nayi entry (naya notice).
+function tracingOf(e) {
+  const parts = [normalizePlotNo(e.plotNo || e.houseNo || ''), e.sector, e.subSector || e.floor, e.sqyds || e.size]
+    .map(x => (x || '').toString().trim()).filter(Boolean);
+  return parts.length ? parts.join('-') : '-';
+}
+function dupKey(tracing, date) {
+  const tr = String(tracing || '').replace(/^'/, '').trim().toLowerCase();
+  return (tr && tr !== '-') ? tr + '|' + toISODate(date) : '';
+}
+function dupCounts(entries) {
+  const map = {};
+  entries.forEach(e => { const k = dupKey(e.tracing, e.date); if (k) map[k] = (map[k] || 0) + 1; });
+  return map;
 }
 
 function t(k) {
@@ -1388,7 +1435,7 @@ function renderFormFields() {
   // Date
   html += `<div class="field-group">
     <div class="field-label">📅 ${t('fDate')} <span class="req">*</span></div>
-    <input type="date" class="field-input" id="f_date" value="${getTodayDate()}">
+    <input type="date" class="field-input" id="f_date" value="${getTodayDate()}" onchange="updateTracing()">
   </div>`;
 
   // Category-specific fields
@@ -1439,7 +1486,7 @@ function renderFormFields() {
     <div style="display:flex;gap:8px;align-items:center">
       <input type="number" class="field-input" id="f_sqyds" placeholder="${t('phSize')}" oninput="updateTracing()" style="flex:1">
       <div style="display:flex;gap:0;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);overflow:hidden;flex-shrink:0">
-        <button type="button" id="unit_sqyds" onclick="setUnit('Sqyds')" style="padding:10px 12px;border:none;background:#5c3d1e;color:#fdf0d8;font-size:13px;font-weight:700;cursor:pointer">Sqyds</button>
+        <button type="button" id="unit_sqyds" onclick="setUnit('Sqyds')" style="padding:10px 12px;border:none;background:#5c3d1e;color:#fff;font-size:13px;font-weight:700;cursor:pointer">Sqyds</button>
         <button type="button" id="unit_sqft" onclick="setUnit('Sqft')" style="padding:10px 12px;border:none;background:white;color:var(--gray-500);font-size:13px;font-weight:600;cursor:pointer">Sqft</button>
       </div>
     </div>
@@ -1660,7 +1707,8 @@ function updateTracing() {
 
   // Check duplicate
   const entries = getEntries();
-  const dupes = entries.filter(e => e.tracing === code && code !== '-');
+  const key = dupKey(code, val('f_date'));
+  const dupes = key ? entries.filter(e => dupKey(e.tracing, e.date) === key) : [];
   if (dupes.length > 0) {
     badgeEl.textContent = `⚠️ ${dupes.length} ${t('duplicate')}`;
     badgeEl.className = 'tracing-badge duplicate';
@@ -1693,12 +1741,13 @@ function saveEntry() {
   }
 
   const tracing = updateTracing();
-  const dupes = getEntries().filter(e => e.tracing === tracing && tracing !== '-');
+  const key = dupKey(tracing, date);
+  const dupes = key ? getEntries().filter(e => dupKey(e.tracing, e.date) === key) : [];
   if (dupes.length) {
     showDupModal({
       title: t('dupOneTitle'),
       intro: t('dupOneMsg'),
-      items: [tracing + '  (' + dupes.length + ' ' + t('times') + ')'],
+      items: [tracing + '  •  ' + fmtDate(date) + '  (' + dupes.length + ' ' + t('times') + ')'],
       outro: '',
       okLabel: t('dupSaveAnyway'),
       cancelLabel: t('cancel'),
@@ -1769,12 +1818,11 @@ function renderRecords() {
     return;
   }
 
-  // Find duplicates
-  const tracingMap = {};
-  entries.forEach(e => { if (e.tracing && e.tracing !== '-') tracingMap[e.tracing] = (tracingMap[e.tracing] || 0) + 1; });
+  // Find duplicates (same tracing + same date)
+  const dupMap = dupCounts(entries);
 
   document.getElementById('recordsList').innerHTML = filtered.map(e => {
-    const isDupe = tracingMap[e.tracing] > 1;
+    const isDupe = (dupMap[dupKey(e.tracing, e.date)] || 0) > 1;
     const pocStr = Array.isArray(e.poc) ? e.poc.join(', ') : e.poc;
     const priceFormatted = e.price ? 'PKR ' + Number(e.price).toLocaleString('en-PK') : '';
     const isHouse = !!e.houseNo;
@@ -1836,18 +1884,40 @@ let _editId = null;
 let _editSource = 'local';
 let _editTracingOrig = '';
 
+// Dropdown — agar purani value list mein nahi (jaise koi aur akhbar ka naam) to bhi woh dikhe aur retain rahe
+function editSelect(label, key, opts, cur) {
+  cur = (cur === undefined || cur === null) ? '' : String(cur);
+  const lc = cur.toLowerCase();
+  let hit = opts.find(o => o.toLowerCase() === lc);
+  const list = (hit === undefined && cur) ? [...opts, cur] : opts;
+  if (hit === undefined) hit = cur;
+  const esc = s => String(s).replace(/"/g, '&quot;');
+  return `<div style="margin-bottom:12px">
+      <div class="field-label" style="margin-bottom:4px">${label}</div>
+      <select class="field-input" id="edit_${key}" style="width:100%">
+        ${list.map(o => `<option value="${esc(o)}" ${o === hit ? 'selected' : ''}>${o || '-- Select --'}</option>`).join('')}
+      </select>
+    </div>`;
+}
+
+let _editRowNo = 0, _editDateOrig = '';
+
 function openEditModal(id) {
   const entries = getEntries();
   const e = entries.find(x => x.id === id);
   if (!e) return;
   _editId = id;
   _editSource = 'local';
+  if (!e.newsRef && e.refNo) e.newsRef = e.refNo;   // purani entries ka Ref No
 
-  const field = (label, key, type='text') => `
-    <div style="margin-bottom:12px">
+  const field = (label, key, type='text') => {
+    let val = (Array.isArray(e[key]) ? e[key].join(', ') : (e[key]||'')).toString().replace(/"/g,'&quot;');
+    if (type === 'date') val = toISODate(val);
+    return `<div style="margin-bottom:12px">
       <div class="field-label" style="margin-bottom:4px">${label}</div>
-      <input type="${type}" class="field-input" id="edit_${key}" value="${(e[key]||'').toString().replace(/"/g,'&quot;')}" style="width:100%">
+      <input type="${type}" class="field-input" id="edit_${key}" value="${val}" style="width:100%">
     </div>`;
+  };
 
   const textarea = (label, key) => `
     <div style="margin-bottom:12px">
@@ -1855,13 +1925,7 @@ function openEditModal(id) {
       <textarea class="field-input" id="edit_${key}" rows="2" style="width:100%;resize:vertical">${e[key]||''}</textarea>
     </div>`;
 
-  const selField = (label, key, opts) => `
-    <div style="margin-bottom:12px">
-      <div class="field-label" style="margin-bottom:4px">${label}</div>
-      <select class="field-input" id="edit_${key}" style="width:100%">
-        ${opts.map(o => `<option value="${o}" ${e[key]===o?'selected':''}>${o||'-- Select --'}</option>`).join('')}
-      </select>
-    </div>`;
+  const selField = (label, key, opts) => editSelect(label, key, opts, e[key]);
 
   document.getElementById('editModalBody').innerHTML = `
     <div style="padding:4px 0 8px;font-size:12px;color:var(--gray-500)">ID: ${e.id} &nbsp;|&nbsp; Tracing: <strong>${e.tracing||'-'}</strong></div>
@@ -1881,10 +1945,14 @@ function openEditModal(id) {
     ${field('Purchaser (Khareedar)', 'newOwner')}
     ${field('Agent / Agency', 'marketedBy')}
     ${field('Agent Numbers', 'poc')}
-    ${field('Newspaper', 'source')}
-    ${field('Ref No', 'refNo')}
+    ${selField('Source', 'source', ['Newspaper','Voice Entry','Direct','Referral','Online','Other'])}
+    ${selField('Newspaper', 'newspaper', ['','Jasarat','Aman','Nawa-e-Waqt','Others'])}
+    ${field('Newspaper Ref', 'newsRef')}
     ${field('Price (PKR)', 'price', 'number')}
     ${selField('Price Type', 'priceType', ['','fixed','negotiable','per sqyd'])}
+    ${field('Rent Period', 'rentPeriod')}
+    ${field('Advance (PKR)', 'advance', 'number')}
+    ${field('Security (PKR)', 'security', 'number')}
     ${textarea('Notes', 'notes')}
   `;
 
@@ -1896,6 +1964,8 @@ function closeEditModal() {
   _editId = null;
   _editSource = 'local';
   _editTracingOrig = '';
+  _editRowNo = 0;
+  _editDateOrig = '';
 }
 
 function saveEditModal() {
@@ -1911,6 +1981,9 @@ function saveEditModal() {
   };
 
   const e = entries[idx];
+  // Agar ye entry pehle sheet mein ja chuki hai to edit se PEHLE ki pehchan yaad rakho,
+  // taake sync par sheet ki wahi row update ho — nayi row na bane.
+  if (e.synced && !e.match) e.match = { tracing: e.tracing || '', date: toISODate(e.date) };
   e.date        = g('date');
   e.area        = g('area');
   e.purpose     = g('purpose');
@@ -1928,12 +2001,18 @@ function saveEditModal() {
   e.marketedBy  = g('marketedBy');
   e.poc         = g('poc') ? g('poc').split(',').map(x=>x.trim()).filter(Boolean) : [];
   e.source      = g('source');
-  e.refNo       = g('refNo');
+  e.newspaper   = g('newspaper');
+  e.newsRef     = g('newsRef');
+  delete e.refNo;
   e.price       = g('price');
   e.priceType   = g('priceType');
+  e.rentPeriod  = g('rentPeriod');
+  e.advance     = g('advance');
+  e.security    = g('security');
   e.notes       = g('notes');
-  e.tracing     = makeTracing(e);
-  e.synced      = false; // edited — needs re-sync
+  e.tracing     = tracingOf(e);
+  e.synced      = false; // edited — sync par sheet ki wahi row update hogi
+  e.editedAt    = Date.now().toString();
 
   entries[idx] = e;
   saveEntries(entries);
@@ -1941,6 +2020,10 @@ function saveEditModal() {
   renderRecords();
   updateStats();
   showToast('✏️ Entry updated');
+  // Internet ho to foran sheet mein bhi update kar do (wahi row, nayi nahi)
+  if (navigator.onLine && getGsUrl()) {
+    syncEntry(e).then(() => { renderRecords(); updateStats(); updateSyncBanner(); });
+  }
 }
 
 // ============ SHEET RECORD EDIT ============
@@ -1948,15 +2031,19 @@ function saveEditModal() {
 function openEditModalSheet(r) {
   _editSource = 'sheet';
   _editTracingOrig = String(r['Tracing'] || '').replace(/^'/, '').trim();
+  _editRowNo = Number(r['_row']) || 0;          // sheet ki exact row
+  _editDateOrig = toISODate(r['Date']);
   _editId = null; // not a local entry
 
   const v = (key) => (r[key] || '').toString().replace(/"/g, '&quot;');
 
-  const field = (label, key, val, type='text') => `
-    <div style="margin-bottom:12px">
+  const field = (label, key, val, type='text') => {
+    if (type === 'date') val = toISODate(val);
+    return `<div style="margin-bottom:12px">
       <div class="field-label" style="margin-bottom:4px">${label}</div>
       <input type="${type}" class="field-input" id="edit_${key}" value="${val}" style="width:100%">
     </div>`;
+  };
 
   const textarea = (label, key, val) => `
     <div style="margin-bottom:12px">
@@ -1964,13 +2051,7 @@ function openEditModalSheet(r) {
       <textarea class="field-input" id="edit_${key}" rows="2" style="width:100%;resize:vertical">${val}</textarea>
     </div>`;
 
-  const selField = (label, key, opts, cur) => `
-    <div style="margin-bottom:12px">
-      <div class="field-label" style="margin-bottom:4px">${label}</div>
-      <select class="field-input" id="edit_${key}" style="width:100%">
-        ${opts.map(o => `<option value="${o}" ${cur===o?'selected':''}>${o||'-- Select --'}</option>`).join('')}
-      </select>
-    </div>`;
+  const selField = (label, key, opts, cur) => editSelect(label, key, opts, (cur || '').replace(/&quot;/g, '"'));
 
   // Map Sheet column names → edit field values
   const purpose = (r['Purpose'] || '').toLowerCase();
@@ -2033,6 +2114,8 @@ async function saveEditModalSheet() {
     const payload = {
       action: 'updateRow',
       tracing: _editTracingOrig,
+      row: _editRowNo,
+      origDate: _editDateOrig,
       date: g('date'),
       area: g('area'),
       purpose: g('purpose'),
@@ -2268,11 +2351,19 @@ function loadGsUrl() {
   }
 }
 
+const _syncing = new Set();   // jo entry abhi bheji ja rahi hai, wo dobara na jaye (double row ka masla)
+
 async function syncEntry(entry) {
   const url = getGsUrl();
   if (!url) return false;
+  if (_syncing.has(entry.id)) return false;
+  _syncing.add(entry.id);
+  const stamp = entry.editedAt || '';
   try {
     const payload = {
+      id: entry.id,                                   // sheet isi ID se row pehchanti hai
+      matchTracing: entry.match ? entry.match.tracing : '',
+      matchDate: entry.match ? entry.match.date : '',
       date: entry.date, purpose: entry.purpose,
       category: entry.category, propertyType: entry.propertyType,
       houseNo: entry.houseNo || '',
@@ -2295,12 +2386,13 @@ async function syncEntry(entry) {
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
     });
-    // Mark as synced
+    // Mark as synced (agar beech mein dobara edit nahi hui)
     let entries = getEntries();
-    entries = entries.map(e => e.id === entry.id ? { ...e, synced: true } : e);
+    entries = entries.map(e => (e.id === entry.id && (e.editedAt || '') === stamp) ? { ...e, synced: true } : e);
     saveEntries(entries);
     return true;
   } catch { return false; }
+  finally { _syncing.delete(entry.id); }
 }
 
 async function syncNow() {
@@ -2374,9 +2466,7 @@ function paintTiles(pending, dupes) {
 function updateStats() {
   const entries = getEntries();
   const synced = entries.filter(e => e.synced).length;
-  const tracingMap = {};
-  entries.forEach(e => { if (e.tracing && e.tracing !== '-') tracingMap[e.tracing] = (tracingMap[e.tracing] || 0) + 1; });
-  const dupes = Object.values(tracingMap).filter(c => c > 1).length;
+  const dupes = Object.values(dupCounts(entries)).filter(c => c > 1).length;
 
   document.getElementById('stat-total').textContent = entries.length;
   document.getElementById('stat-synced').textContent = synced;
@@ -2465,7 +2555,7 @@ function showSheetSearchUpgradeNote() {
       <div style="font-size:12.5px;color:var(--gray-500);line-height:1.7;margin-bottom:12px">
         Sheet search ke liye Apps Script mein naya code paste karna hoga.
       </div>
-      <div style="background:#1e293b;border-radius:8px;padding:10px;overflow-x:auto">
+      <div style="background:#2d2015;border-radius:8px;padding:10px;overflow-x:auto">
         <pre id="newScriptCode" style="font-size:10.5px;color:#7dd3fc;white-space:pre-wrap;word-break:break-word">function doPost(e) {
   try {
     var sheet = SpreadsheetApp.getActiveSheet();
@@ -2513,7 +2603,7 @@ function doGet(e) {
   }
 }</pre>
       </div>
-      <button onclick="copyNewScript()" style="margin-top:10px;width:100%;padding:10px;background:#5c3d1e;color:#fdf0d8;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer">
+      <button onclick="copyNewScript()" style="margin-top:10px;width:100%;padding:10px;background:#5c3d1e;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer">
         📋 Code Copy Karein
       </button>
       <div style="font-size:12px;color:var(--gray-400);margin-top:8px;line-height:1.6">
@@ -2988,7 +3078,7 @@ function renderScanModal() {
       <div class="field-row">${f(i, 'sector', '📍 ' + t('fSector'))}${f(i, 'subSector', '🔢 ' + t('fSubSector'))}</div>
       ${f(i, 'area', '🏙️ ' + t('nArea'))}
       ${f(i, 'price', '💰 ' + t('nPrice'))}
-      <div style="background:#fdf0d8;border:1.5px solid var(--gold);border-radius:10px;padding:10px 10px 1px;margin-bottom:9px">
+      <div style="background:#f5e6d0;border:1.5px solid var(--gold);border-radius:10px;padding:10px 10px 1px;margin-bottom:9px">
         <div style="font-size:12px;font-weight:800;color:#5c3d1e;margin-bottom:6px">📣 ${t('adAgent')}</div>
         ${f(i, 'agentName', '👤 ' + t('nAgentName'))}
         <div class="field-group">
@@ -3048,12 +3138,14 @@ function closeScanModal() {
 async function checkSheetMatches(from = 0) {
   for (let i = from; i < scanState.notices.length; i++) {
     const code = makeTracing(scanState.notices[i]);
+    const key = dupKey(code, scanState.notices[i].date || getTodayDate());
     let count = 0;
-    if (code !== '-') {
+    if (key) {
       try {
         const resp = await fetch(getGsUrl() + '?search=' + encodeURIComponent(code.toLowerCase()));
         const data = JSON.parse(await resp.text());
-        count = (data.results || []).filter(r => String(r['Tracing'] || '').toLowerCase() === code.toLowerCase()).length;
+        // Sirf woh jo tracing + date dono mein same hon
+        count = (data.results || []).filter(r => dupKey(r['Tracing'], r['Date']) === key).length;
       } catch { count = undefined; }
     }
     if (!scanState.notices[i]) return;
@@ -3068,7 +3160,7 @@ async function checkSheetMatches(from = 0) {
     showDupModal({
       title: t('dupTitle'),
       intro: t('dupIntro'),
-      items: dupes.map(n => makeTracing(n) + '  (' + n.matches + ' ' + t('times') + ')'),
+      items: dupes.map(n => makeTracing(n) + '  •  ' + fmtDate(n.date || getTodayDate()) + '  (' + n.matches + ' ' + t('times') + ')'),
       outro: t('dupOutro')
     });
   }
