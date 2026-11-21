@@ -2961,17 +2961,48 @@ function makeTracing(n) {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // Aik photo scan — fail ho to app khud 2 dafa aur try karti hai
+// Phone ka connection lambi scan mein toot jata hai ("Failed to fetch") jabke Google
+// peeche scan karta rehta hai. Is liye har scan ka ek job ID hota hai — connection toote
+// to app wahi result sheet se utha leti hai, photo dobara nahi bhejti.
+async function waitForJob(jobId, maxMs = 330000) {
+  const t0 = Date.now();
+  let unknownSince = Date.now();
+  while (Date.now() - t0 < maxMs) {
+    await sleep(5000);
+    let r;
+    try {
+      const resp = await fetch(getGsUrl() + '?job=' + encodeURIComponent(jobId));
+      r = JSON.parse(await resp.text());
+    } catch { continue; }                         // internet hichki — phir try
+    if (r.status === 'pending') { unknownSince = Date.now(); continue; }
+    if (r.status === 'unknown') {
+      if (Date.now() - unknownSince > 45000) return null;   // scan Google tak pahuncha hi nahi
+      continue;
+    }
+    return r;                                     // ok ya error — final jawab
+  }
+  throw new Error('Scan mein bohat der lag gayi — Try Again dabayein');
+}
+
 async function scanOne(file, onStatus) {
   const dataUrl = await compressImage(file);
+  const image = dataUrl.split(',')[1];
   let lastErr = '';
   for (let attempt = 1; attempt <= 2; attempt++) {
+    const jobId = 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     try {
       if (attempt > 1) { onStatus && onStatus(attempt); await sleep(2000); }
-      const res = await postJson({ action: 'scan', image: dataUrl.split(',')[1], mimeType: 'image/jpeg' });
+      let res;
+      try {
+        res = await postJson({ action: 'scan', jobId, image, mimeType: 'image/jpeg' });
+      } catch (netErr) {
+        res = await waitForJob(jobId);            // connection toota — result ka intezar
+        if (!res) { lastErr = netErr.message || 'Network error'; continue; }
+      }
       if (res.status === 'ok') return { dataUrl, imageUrl: res.imageUrl || '', notices: res.notices || [] };
       lastErr = res.message || 'Scan fail';
       if (/limit|quota/i.test(lastErr)) break;   // limit lagi hai to dobara try bekaar hai
-    } catch (e) { lastErr = e.message || 'Network error'; }
+    } catch (e) { lastErr = e.message || 'Network error'; break; }
   }
   throw new Error(lastErr);
 }
@@ -3008,13 +3039,14 @@ async function processFiles(files) {
   async function worker() {
     while (next < files.length) {
       const k = next++;
-      if (k > 1) await sleep(1200);   // Google ki per-minute limit se bachne ke liye
+      if (k > 0) await sleep(1000);   // Google ki per-minute limit se bachne ke liye
       try { results[k] = { ok: true, r: await scanOne(files[k]) }; }
       catch (err) { results[k] = { ok: false, reason: err.message }; }
       done++; tick();
     }
   }
-  await Promise.all(Array.from({ length: Math.min(2, files.length) }, worker));
+  // Ek waqt mein ek photo — Google ki limit (429) se scan slow/fail nahi hota
+  await Promise.all(Array.from({ length: 1 }, worker));
   clearInterval(timer);
 
   // Photos ki asal tarteeb mein notices add karo
