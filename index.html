@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Rehmani Associates</title>
 <link rel="manifest" href="manifest.json">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --green-dark: #5c3d1e;
@@ -667,6 +667,90 @@
   .dup-foot button { flex: 1; padding: 12px; border-radius: var(--radius-sm); border: none; font-size: 14.5px; font-weight: 700; cursor: pointer; font-family: inherit; background: #5c3d1e; color: #fff; }
   .dup-foot button.ghost { background: white; color: var(--gray-500); border: 1.5px solid var(--gray-200); }
   .owner-line { font-size: 13px; color: var(--gray-700); margin-top: 3px; }
+
+  /* =========================================================
+     UI REFRESH v2 — Fraunces + Work Sans, rounded pill buttons
+     (sirf design; koi function nahi badla)
+     ========================================================= */
+  :root { --radius: 20px; --radius-sm: 14px; --pill: 999px;
+    --shadow-sm: 0 1px 2px rgba(60,40,20,.04), 0 2px 8px rgba(60,40,20,.05);
+    --shadow-md: 0 6px 24px rgba(60,40,20,.10); }
+  body, button, input, select, textarea { font-family: 'Work Sans', system-ui, sans-serif !important; }
+  .header-title, .section-title, .records-title, .scan-title, .modal-head-title,
+  .trace-header, .dup-head, .record-area, .stat-tile .n, .loading-text {
+    font-family: 'Fraunces', Georgia, serif !important; letter-spacing: -0.01em; }
+  .record-tracing, .tracing-code, .notice-trace, .dup-item, .rec-tracing { font-family: ui-monospace, 'SF Mono', Menlo, monospace !important; }
+
+  /* Header */
+  .app-header { background: linear-gradient(140deg, #4a2f15 0%, #6b4524 60%, #8a5c30 100%);
+    padding: 16px 18px 18px; border-radius: 0 0 26px 26px; box-shadow: 0 8px 24px rgba(74,47,21,.22); }
+  .header-title { font-size: 21px; font-weight: 600; }
+  .header-sub { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .header-logo { border-radius: 16px; }
+  .header-btn { border-radius: var(--pill); }
+
+  /* Sync banner as a floating pill */
+  .sync-banner { margin: 12px 16px 0; border: none !important; border-radius: var(--pill);
+    padding: 8px 14px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-sm); }
+
+  /* Tabs → segmented pill control (sticky) */
+  .tabs { background: #fff !important; border: none !important; margin: 12px 16px 2px; padding: 5px;
+    border-radius: var(--pill); box-shadow: 0 4px 16px rgba(60,40,20,.10); gap: 4px; top: 84px !important; }
+  .tab { border: none !important; border-radius: var(--pill) !important; padding: 8px 4px !important;
+    font-size: 12.5px; font-weight: 600; transition: background .2s, color .2s; }
+  .tab-icon { font-size: 17px; margin-bottom: 1px; }
+  .tab.active { background: #5c3d1e; color: #fff !important; box-shadow: 0 4px 12px rgba(92,61,30,.28); }
+
+  .main { padding: 14px 16px 28px; }
+
+  /* Cards */
+  .section-card, .record-card, .sheet-result-card, .notice-card, .stat-tile {
+    border: none !important; border-radius: var(--radius) !important; box-shadow: var(--shadow-sm); }
+  .section-card { margin-bottom: 14px; }
+  .section-header { border-bottom: 1px solid #f1e6d6; padding: 14px 18px; }
+  .section-icon { border-radius: 12px; }
+  .section-title { font-size: 16px; font-weight: 600; color: #3d2814; }
+  .section-body { padding: 16px 18px; }
+  .scan-card { border-radius: 24px; box-shadow: var(--shadow-md); }
+  .danger-card { box-shadow: 0 0 0 1.5px #fde2e2 inset, var(--shadow-sm) !important; }
+
+  /* Inputs */
+  .field-input, .field-select, .field-textarea, .search-box input, input[type=text], input[type=tel],
+  input[type=number], input[type=date], input[type=password], select, textarea {
+    border-radius: var(--radius-sm) !important; border: 1.5px solid #eadcc8 !important;
+    background-color: #fffdf9 !important; transition: border-color .15s, box-shadow .15s; }
+  .field-input:focus, .field-select:focus, .field-textarea:focus, input:focus, select:focus, textarea:focus {
+    border-color: #c9a84c !important; box-shadow: 0 0 0 4px rgba(201,168,76,.18) !important; outline: none; }
+  .field-label { font-weight: 600; letter-spacing: .02em; }
+
+  /* All buttons → rounded pills */
+  .purpose-btn, .cat-tab, .type-chip, .price-badge, .add-poc-btn, .btn-save, .btn-whatsapp,
+  .rec-btn, .search-mode-btn, .scan-btn, .lang-btn, .gs-save-btn, .gs-setup-btn, .btn-danger,
+  .dup-foot button, .fail-box button, .modal-foot button, .poc-remove, #micBtn {
+    border-radius: var(--pill) !important; transition: transform .08s, box-shadow .2s, background .2s; }
+  .purpose-btn:active, .cat-tab:active, .type-chip:active, .btn-save:active, .btn-whatsapp:active,
+  .rec-btn:active, .search-mode-btn:active, .scan-btn:active, .lang-btn:active { transform: scale(.97); }
+  .btn-save { padding: 15px !important; font-size: 15.5px !important; font-weight: 700 !important;
+    background: linear-gradient(135deg, #5c3d1e, #7a5230) !important; box-shadow: 0 6px 18px rgba(92,61,30,.30) !important; }
+  .btn-whatsapp { padding: 15px !important; box-shadow: 0 6px 18px rgba(37,211,102,.25) !important; }
+  .type-chip, .price-badge { padding-left: 14px !important; padding-right: 14px !important; }
+  .cat-tab { white-space: nowrap; padding: 10px 6px !important; font-size: 13px !important; }
+  .search-mode-btn.active, .lang-btn.active, .cat-tab.active, .type-chip.active {
+    box-shadow: 0 4px 12px rgba(92,61,30,.22); }
+  .rec-btn { padding: 8px 12px !important; font-weight: 600 !important; }
+  .record-sync-status { position: static !important; justify-content: flex-end; margin-top: 8px; }
+
+  /* Records */
+  .record-card { padding: 15px 16px !important; margin-bottom: 11px !important; }
+  .record-area { font-size: 17px !important; font-weight: 600 !important; }
+  .record-type-badge, .tracing-badge, .records-count { border-radius: var(--pill) !important; }
+  .tracing-box { border-radius: 16px !important; }
+
+  /* Modals */
+  .modal-sheet { border-radius: 26px 26px 0 0 !important; overflow: hidden; }
+  .modal-head { padding: 16px 18px !important; }
+  .dup-box { border-radius: 22px !important; }
+  .toast { border-radius: var(--pill) !important; padding: 12px 20px !important; font-weight: 600; box-shadow: var(--shadow-md); }
 </style>
 </head>
 <body>
@@ -710,13 +794,15 @@
 
   <!-- Newspaper Scan -->
   <div class="scan-card">
+    <div id="photoScanArea">
     <div class="scan-title">📰 <span data-i18n="scanTitle">Newspaper Notice Scan</span></div>
     <div class="scan-sub" data-i18n="scanSub">Photograph the Ittila-e-Aam box, or pick several photos from the gallery — plot, sector, agent and names are read for you.</div>
     <div class="scan-btns">
       <button class="scan-btn" onclick="document.getElementById('scanCamera').click()">📷 <span data-i18n="btnPhoto">Take Photo</span></button>
       <button class="scan-btn ghost" onclick="document.getElementById('scanGallery').click()">🖼️ <span data-i18n="btnGallery">Gallery</span></button>
     </div>
-    <button class="scan-btn ghost" style="width:100%;margin-top:8px" onclick="openVoiceModal()">🎤 <span data-i18n="btnVoice">Speak or Type Entry</span></button>
+    </div>
+    <button class="scan-btn ghost" id="voiceBtn" style="width:100%;margin-top:8px" onclick="openVoiceModal()">🎤 <span data-i18n="btnVoice">Speak or Type Entry</span></button>
     <input type="file" id="scanCamera" accept="image/*" capture="environment" class="hidden" onchange="onScanFile(this)">
     <input type="file" id="scanGallery" accept="image/*" multiple class="hidden" onchange="onScanFile(this)">
   </div>
@@ -866,6 +952,20 @@
         <div class="stat-tile" id="tile-pending"><div class="n" id="stat-pending">0</div><div class="l" data-i18n="stPending">Pending Sync</div></div>
         <div class="stat-tile" id="tile-dupes"><div class="n" id="stat-dupes">0</div><div class="l" data-i18n="stDupes">Duplicate Flags</div></div>
       </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-icon">📷</div>
+      <div class="section-title" data-i18n="secPhoto">AI Entry</div>
+    </div>
+    <div class="section-body">
+      <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer">
+        <span style="font-size:15px;font-weight:600" data-i18n="photoToggle">Enable AI Entry (Photo + Speak/Type)</span>
+        <input type="checkbox" id="photoScanToggle" onchange="setPhotoScan(this.checked)" style="width:22px;height:22px;accent-color:var(--green-dark)">
+      </label>
+      <div class="danger-note" style="margin:10px 0 0" data-i18n="photoNote">When off, the Take Photo / Gallery buttons are hidden from the Entry page. Manual entry, search, tracing and records keep working.</div>
     </div>
   </div>
 
@@ -1102,6 +1202,9 @@ const T = {
   stPending:    ['Pending Sync', 'Pending Sync'],
   stDupes:      ['Duplicate Flags', 'Duplicate Flags'],
   secLang:      ['Language', 'Language'],
+  secPhoto:     ['AI Entry', 'AI Entry'],
+  photoToggle:  ['Enable AI Entry (Photo + Speak/Type)', 'AI Entry On karein (Photo + Bol/Likh kar)'],
+  photoNote:    ['Photo scan and Speak/Type both use the free Gemini AI, which often hits its daily limit. When off, both are hidden from the Entry page. Manual entry, search, tracing and records keep working.', 'Photo scan aur Bol/Likh kar entry dono free Gemini AI se chalte hain, jis ki din ki limit aksar lag jaati hai. Band ho to dono Entry page se chhup jaate hain. Haath se entry, search, tracing aur records chalte rahenge.'],
   langNote:     ['Choose the language for the whole app.', 'Poori app ki zabaan chunein.'],
   langEn:       ['English', 'English'],
   langUr:       ['Roman Urdu', 'Roman Urdu'],
@@ -1367,7 +1470,31 @@ function askPassword(reason) {
   return true;
 }
 
+// ============ PICTURE UPLOAD ON/OFF (Settings) ============
+// Default: BAND. Photos ab Claude ke zariye sheet mein jaati hain.
+function isPhotoScanOn() {
+  try { return localStorage.getItem('photoScanEnabled') === '1'; } catch { return false; }
+}
+function applyPhotoScan() {
+  const on = isPhotoScanOn();
+  const area = document.getElementById('photoScanArea');
+  if (area) area.style.display = on ? '' : 'none';
+  const vb = document.getElementById('voiceBtn');
+  if (vb) vb.style.marginTop = on ? '8px' : '0';
+  // Photo aur Speak/Type dono AI (Gemini free) par chalte hain — band ho to poora AI card chhupa do
+  const card = area ? area.closest('.scan-card') : null;
+  if (card) card.style.display = on ? '' : 'none';
+  const tg = document.getElementById('photoScanToggle');
+  if (tg) tg.checked = on;
+}
+function setPhotoScan(on) {
+  try { localStorage.setItem('photoScanEnabled', on ? '1' : '0'); } catch {}
+  applyPhotoScan();
+  showToast(on ? '🤖 AI Entry ON' : '🤖 AI Entry OFF');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  applyPhotoScan();
   if (!isUnlocked()) showLock();
   applyLang();
   renderTypeChips();
@@ -2999,7 +3126,7 @@ async function scanOne(file, onStatus) {
         res = await waitForJob(jobId);            // connection toota — result ka intezar
         if (!res) { lastErr = netErr.message || 'Network error'; continue; }
       }
-      if (res.status === 'ok') return { dataUrl, imageUrl: res.imageUrl || '', notices: res.notices || [] };
+      if (res.status === 'ok') return { dataUrl, imageUrl: res.imageUrl || '', notices: res.notices || [], via: res.via || 'ai' };
       lastErr = res.message || 'Scan fail';
       if (/limit|quota/i.test(lastErr)) break;   // limit lagi hai to dobara try bekaar hai
     } catch (e) { lastErr = e.message || 'Network error'; break; }
@@ -3065,7 +3192,9 @@ async function processFiles(files) {
   if (!scanState.notices.length && !scanState.failed.length) return;
   renderScanModal();
   document.getElementById('scanModal').classList.remove('hidden');
-  if (found) showToast(`✅ ${found} ${t('tFound')}`, 'success');
+  const viaOcr = results.some(res => res && res.ok && res.r.via === 'ocr');
+  if (viaOcr) showToast('⚠️ AI ki limit lagi thi — Google OCR se parha. Naam Urdu mein hain, details check kar lein', 'error');
+  else if (found) showToast(`✅ ${found} ${t('tFound')}`, 'success');
   checkSheetMatches(firstNew);
 }
 
